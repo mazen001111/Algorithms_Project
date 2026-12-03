@@ -9,9 +9,9 @@
 #include <vector>
 
 struct Toothpick {
-    int row = 0;
-    int col = 0;
-    bool horizontal = true;  // false = vertical
+    int row;
+    int col;
+    bool horizontal;  // true = horizontal, false = vertical
 };
 
 std::vector<Toothpick> breakAllSquares(int n);                              // the algorithm

@@ -9,13 +9,13 @@
 #include <vector>
 
 struct TrominoCell {
-    int row = 0;
-    int col = 0;
+    int row;
+    int col;
 };
 
 struct Tromino {
     TrominoCell cells[3];
-    int color = 0;
+    int color;
 };
 
 std::vector<Tromino> tileTromino(int n, int missingRow, int missingCol);  // the algorithm

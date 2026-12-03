@@ -10,8 +10,8 @@
 #include <vector>
 
 struct BoardCell {
-    int row = 0;
-    int col = 0;
+    int row;
+    int col;
 };
 
 struct Domino {

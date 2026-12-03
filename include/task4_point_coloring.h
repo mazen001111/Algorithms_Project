@@ -8,8 +8,8 @@
 #include <vector>
 
 struct Point {
-    int x = 0;
-    int y = 0;
+    int x;
+    int y;
 };
 
 std::vector<char> colorPoints(int n, const std::vector<Point>& points);  // the algorithm
