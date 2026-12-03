@@ -5,23 +5,23 @@
 #include "utils/console_utils.h"
 
 // ===== The algorithm (Student 8) =====
-std::vector<Tromino> tileTromino(int n, int missingRow, int missingCol) {
-    std::vector<Tromino> tiles;
+vector<Tromino> tileTromino(int n, int missingRow, int missingCol) {
+    vector<Tromino> tiles;
     // TODO(Student 8): Divide and Conquer algorithm. Use the parameters, fill `tiles`. No cin/cout here.
     return tiles;
 }
 
 // ===== Result -> text =====
-std::string formatTiles(const std::vector<Tromino>& tiles) {
-    std::string text = "tiles = " + std::to_string(tiles.size()) + " [";
+string formatTiles(const vector<Tromino>& tiles) {
+    string text = "tiles = " + to_string(tiles.size()) + " [";
     for (size_t i = 0; i < tiles.size(); i++) {
         const Tromino& tile = tiles[i];
         if (i > 0) text += ", ";
         text += "{";
         for (int c = 0; c < 3; c++) {
-            text += "(" + std::to_string(tile.cells[c].row) + "," + std::to_string(tile.cells[c].col) + ") ";
+            text += "(" + to_string(tile.cells[c].row) + "," + to_string(tile.cells[c].col) + ") ";
         }
-        text += "color " + std::to_string(tile.color) + "}";
+        text += "color " + to_string(tile.color) + "}";
     }
     return text + "]";
 }
@@ -34,12 +34,12 @@ void runTask8CustomInput() {
     int n = utils::readIntInRange("Enter n (board is 2^n x 2^n, 2..6): ", 2, 6);
     int size = 1 << n;
 
-    std::string prompt = "Missing square as \"row col\" (0.." + std::to_string(size - 1) + "): ";
-    std::vector<int> missing = utils::readIntsOnLine(prompt, 2, 0, size - 1);
+    string prompt = "Missing square as \"row col\" (0.." + to_string(size - 1) + "): ";
+    vector<int> missing = utils::readIntsOnLine(prompt, 2, 0, size - 1);
 
-    std::vector<Tromino> tiles = tileTromino(n, missing[0], missing[1]);
-    std::cout << "\nBoard: " << size << " x " << size << '\n'
-              << "Result: " << formatTiles(tiles) << '\n';
+    vector<Tromino> tiles = tileTromino(n, missing[0], missing[1]);
+    cout << "\nBoard: " << size << " x " << size << '\n'
+         << "Result: " << formatTiles(tiles) << '\n';
 }
 
 // ===== Task menu =====

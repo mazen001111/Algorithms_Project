@@ -5,8 +5,11 @@
 //   vertical   (row, col) = left edge of unit square (row, col)  row 0..n-1, col 0..n
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <vector>
+
+using namespace std;
 
 struct Toothpick {
     int row;
@@ -14,8 +17,8 @@ struct Toothpick {
     bool horizontal;  // true = horizontal, false = vertical
 };
 
-std::vector<Toothpick> breakAllSquares(int n);                              // the algorithm
-std::string formatToothpicks(const std::vector<Toothpick>& removedToothpicks);  // result -> text
+vector<Toothpick> breakAllSquares(int n);                              // the algorithm
+string formatToothpicks(const vector<Toothpick>& removedToothpicks);  // result -> text
 
 void runTask6CustomInput();
 void runTask6Tests();  // in tests/task6_tests.cpp

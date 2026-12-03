@@ -5,8 +5,11 @@
 //   trominoes sharing an edge must have different colors
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <vector>
+
+using namespace std;
 
 struct TrominoCell {
     int row;
@@ -18,8 +21,8 @@ struct Tromino {
     int color;
 };
 
-std::vector<Tromino> tileTromino(int n, int missingRow, int missingCol);  // the algorithm
-std::string formatTiles(const std::vector<Tromino>& tiles);              // result -> text
+vector<Tromino> tileTromino(int n, int missingRow, int missingCol);  // the algorithm
+string formatTiles(const vector<Tromino>& tiles);              // result -> text
 
 void runTask8CustomInput();
 void runTask8Tests();  // in tests/task8_tests.cpp

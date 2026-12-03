@@ -11,47 +11,47 @@ namespace {
 constexpr int kLineWidth = 40;
 
 // Tries to parse the whole string as one integer (surrounding spaces allowed).
-bool parseInt(const std::string& text, long long& value) {
-    std::istringstream stream(text);
+bool parseInt(const string& text, long long& value) {
+    istringstream stream(text);
     if (!(stream >> value)) {
         return false;
     }
-    std::string rest;
+    string rest;
     return !(stream >> rest);  // nothing else may follow the number
 }
 
 }  // namespace
 
-void printBanner(const std::string& title) {
-    const std::string line(kLineWidth, '=');
+void printBanner(const string& title) {
+    const string line(kLineWidth, '=');
     const int padding = (kLineWidth - static_cast<int>(title.size())) / 2;
 
-    std::cout << '\n' << line << '\n';
-    std::cout << std::string(padding > 0 ? padding : 0, ' ') << title << '\n';
-    std::cout << line << "\n\n";
+    cout << '\n' << line << '\n';
+    cout << string(padding > 0 ? padding : 0, ' ') << title << '\n';
+    cout << line << "\n\n";
 }
 
 void printSeparator(char symbol) {
-    std::cout << std::string(kLineWidth, symbol) << '\n';
+    cout << string(kLineWidth, symbol) << '\n';
 }
 
-std::string joinInts(const std::vector<int>& values) {
-    std::string text;
-    for (std::size_t i = 0; i < values.size(); ++i) {
+string joinInts(const vector<int>& values) {
+    string text;
+    for (size_t i = 0; i < values.size(); ++i) {
         if (i > 0) {
             text += ", ";
         }
-        text += std::to_string(values[i]);
+        text += to_string(values[i]);
     }
     return text;
 }
 
-std::string readLine(const std::string& prompt) {
-    std::cout << prompt << std::flush;
-    std::string line;
-    if (!std::getline(std::cin, line)) {
-        std::cout << "\nInput stream closed. Exiting.\n";
-        std::exit(0);
+string readLine(const string& prompt) {
+    cout << prompt << flush;
+    string line;
+    if (!getline(cin, line)) {
+        cout << "\nInput stream closed. Exiting.\n";
+        exit(0);
     }
     if (!line.empty() && line.back() == '\r') {  // tolerate Windows line endings
         line.pop_back();
@@ -59,22 +59,22 @@ std::string readLine(const std::string& prompt) {
     return line;
 }
 
-int readIntInRange(const std::string& prompt, int minValue, int maxValue) {
+int readIntInRange(const string& prompt, int minValue, int maxValue) {
     while (true) {
         long long value = 0;
         if (parseInt(readLine(prompt), value) && value >= minValue && value <= maxValue) {
             return static_cast<int>(value);
         }
-        std::cout << "Invalid input. Please enter an integer between "
-                  << minValue << " and " << maxValue << ".\n";
+        cout << "Invalid input. Please enter an integer between "
+             << minValue << " and " << maxValue << ".\n";
     }
 }
 
-std::vector<int> readIntsOnLine(const std::string& prompt, int count,
-                                int minValue, int maxValue) {
+vector<int> readIntsOnLine(const string& prompt, int count,
+                           int minValue, int maxValue) {
     while (true) {
-        std::istringstream stream(readLine(prompt));
-        std::vector<int> values;
+        istringstream stream(readLine(prompt));
+        vector<int> values;
         long long value = 0;
         bool valid = true;
 
@@ -92,9 +92,9 @@ std::vector<int> readIntsOnLine(const std::string& prompt, int count,
         if (valid && static_cast<int>(values.size()) == count) {
             return values;
         }
-        std::cout << "Invalid input. Please enter exactly " << count
-                  << " integer(s) between " << minValue << " and " << maxValue
-                  << ", separated by spaces.\n";
+        cout << "Invalid input. Please enter exactly " << count
+             << " integer(s) between " << minValue << " and " << maxValue
+             << ", separated by spaces.\n";
     }
 }
 
@@ -102,16 +102,16 @@ void waitForEnter() {
     readLine("\nPress Enter to continue...");
 }
 
-void runTaskMenu(const std::string& title, TaskAction customInput, TaskAction runTests) {
+void runTaskMenu(const string& title, TaskAction customInput, TaskAction runTests) {
     bool inTaskMenu = true;
 
     while (inTaskMenu) {
         printBanner(title);
-        std::cout << "1. Enter Custom Input\n"
-                  << "2. Run All Test Cases\n"
-                  << "\n"
-                  << "0. Back to Main Menu\n"
-                  << "\n";
+        cout << "1. Enter Custom Input\n"
+             << "2. Run All Test Cases\n"
+             << "\n"
+             << "0. Back to Main Menu\n"
+             << "\n";
 
         const int choice = readIntInRange("Choose an option: ", 0, 2);
 

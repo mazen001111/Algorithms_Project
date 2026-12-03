@@ -12,12 +12,12 @@ DominoTilingResult tileDominoes(int n, BoardCell missing1, BoardCell missing2) {
 }
 
 // ===== Result -> text =====
-static std::string cellText(const BoardCell& cell) {
-    return "(" + std::to_string(cell.row) + "," + std::to_string(cell.col) + ")";
+static string cellText(const BoardCell& cell) {
+    return "(" + to_string(cell.row) + "," + to_string(cell.col) + ")";
 }
 
-std::string formatDominoTilingResult(const DominoTilingResult& result) {
-    std::string text = std::string("possible = ") + (result.possible ? "true" : "false") + ", dominoes = [";
+string formatDominoTilingResult(const DominoTilingResult& result) {
+    string text = string("possible = ") + (result.possible ? "true" : "false") + ", dominoes = [";
     for (size_t i = 0; i < result.dominoes.size(); i++) {
         if (i > 0) text += ", ";
         text += cellText(result.dominoes[i].first) + "-" + cellText(result.dominoes[i].second);
@@ -30,19 +30,19 @@ void runTask2CustomInput() {
     utils::printBanner("DOMINO TILING - CUSTOM INPUT");
 
     int n = utils::readIntInRange("Enter board size n (2..8): ", 2, 8);
-    std::string range = "(0.." + std::to_string(n - 1) + "): ";
+    string range = "(0.." + to_string(n - 1) + "): ";
 
     while (true) {
-        std::vector<int> a = utils::readIntsOnLine("Missing square 1 as \"row col\" " + range, 2, 0, n - 1);
-        std::vector<int> b = utils::readIntsOnLine("Missing square 2 as \"row col\" " + range, 2, 0, n - 1);
+        vector<int> a = utils::readIntsOnLine("Missing square 1 as \"row col\" " + range, 2, 0, n - 1);
+        vector<int> b = utils::readIntsOnLine("Missing square 2 as \"row col\" " + range, 2, 0, n - 1);
 
         if (a == b) {
-            std::cout << "The two missing squares must be different.\n";
+            cout << "The two missing squares must be different.\n";
         } else if ((a[0] + a[1]) % 2 == (b[0] + b[1]) % 2) {
-            std::cout << "The two missing squares must have opposite colors.\n";
+            cout << "The two missing squares must have opposite colors.\n";
         } else {
             DominoTilingResult result = tileDominoes(n, {a[0], a[1]}, {b[0], b[1]});
-            std::cout << "\nResult: " << formatDominoTilingResult(result) << '\n';
+            cout << "\nResult: " << formatDominoTilingResult(result) << '\n';
             return;
         }
     }

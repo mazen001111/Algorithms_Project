@@ -6,19 +6,19 @@
 
 namespace utils {
 
-void printTestHeader(const std::string& title) {
+void printTestHeader(const string& title) {
     printBanner(title);
 }
 
-void checkTest(TestSummary& summary, int number, const std::string& input,
-               const std::string& expected, const std::string& actual) {
+void checkTest(TestSummary& summary, int number, const string& input,
+               const string& expected, const string& actual) {
     if (number > 1) {
-        std::cout << '\n';
+        cout << '\n';
         printSeparator('-');
-        std::cout << '\n';
+        cout << '\n';
     }
 
-    std::string status;
+    string status;
     if (expected.empty()) {
         status = "PENDING (no verified expected result yet)";
         summary.pending++;
@@ -31,21 +31,21 @@ void checkTest(TestSummary& summary, int number, const std::string& input,
     }
     summary.total++;
 
-    std::cout << "Running Test " << number << "...\n"
-              << "Input:    " << input << '\n'
-              << "Expected: " << (expected.empty() ? "(not defined yet - TODO)" : expected) << '\n'
-              << "Actual:   " << actual << '\n'
-              << "Status:   " << status << '\n';
+    cout << "Running Test " << number << "...\n"
+         << "Input:    " << input << '\n'
+         << "Expected: " << (expected.empty() ? "(not defined yet - TODO)" : expected) << '\n'
+         << "Actual:   " << actual << '\n'
+         << "Status:   " << status << '\n';
 }
 
 void printTestSummary(const TestSummary& summary) {
-    std::cout << '\n';
+    cout << '\n';
     printSeparator('=');
-    std::cout << "Test Summary\n\n"
-              << "Total Tests: " << summary.total << '\n'
-              << "Passed:      " << summary.passed << '\n'
-              << "Failed:      " << summary.failed << '\n'
-              << "Pending:     " << summary.pending << '\n';
+    cout << "Test Summary\n\n"
+         << "Total Tests: " << summary.total << '\n'
+         << "Passed:      " << summary.passed << '\n'
+         << "Failed:      " << summary.failed << '\n'
+         << "Pending:     " << summary.pending << '\n';
     printSeparator('=');
 }
 

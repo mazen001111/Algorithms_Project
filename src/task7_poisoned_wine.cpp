@@ -12,9 +12,9 @@ WineTestPlan designWineTests(int testers) {
 }
 
 // ===== Result -> text =====
-std::string formatWineTestPlan(const WineTestPlan& plan) {
-    return std::string("possible = ") + (plan.possible ? "true" : "false") +
-           ", schedule entries = " + std::to_string(plan.schedule.size()) +
+string formatWineTestPlan(const WineTestPlan& plan) {
+    return string("possible = ") + (plan.possible ? "true" : "false") +
+           ", schedule entries = " + to_string(plan.schedule.size()) +
            ", decoder = " + (plan.decoder ? "provided" : "none");
 }
 
@@ -22,12 +22,12 @@ std::string formatWineTestPlan(const WineTestPlan& plan) {
 void runTask7CustomInput() {
     utils::printBanner("POISONED WINE - CUSTOM INPUT");
 
-    std::cout << NUM_BARRELS << " barrels, death after " << DAYS_UNTIL_DEATH
-              << " days, feast on day " << FEAST_DAY << ".\n";
+    cout << NUM_BARRELS << " barrels, death after " << DAYS_UNTIL_DEATH
+         << " days, feast on day " << FEAST_DAY << ".\n";
     int testers = utils::readIntInRange("Enter the number of testers (1..1000): ", 1, 1000);
 
     WineTestPlan plan = designWineTests(testers);
-    std::cout << "\nResult: " << formatWineTestPlan(plan) << '\n';
+    cout << "\nResult: " << formatWineTestPlan(plan) << '\n';
 }
 
 // ===== Task menu =====

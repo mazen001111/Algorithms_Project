@@ -4,16 +4,19 @@
 //   colors[i] is 'B' (black) or 'W' (white) for points[i]
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <vector>
+
+using namespace std;
 
 struct Point {
     int x;
     int y;
 };
 
-std::vector<char> colorPoints(int n, const std::vector<Point>& points);  // the algorithm
-std::string formatColors(const std::vector<char>& colors);              // result -> text
+vector<char> colorPoints(int n, const vector<Point>& points);  // the algorithm
+string formatColors(const vector<char>& colors);              // result -> text
 
 void runTask4CustomInput();
 void runTask4Tests();  // in tests/task4_tests.cpp

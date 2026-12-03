@@ -20,17 +20,17 @@ namespace {
 
 void printMainMenu() {
     utils::printBanner("EED461 ALGORITHMS PROJECT");
-    std::cout << "1. Coin Removal\n"
-              << "2. Domino Tiling\n"
-              << "3. Security Switches\n"
-              << "4. Point Coloring\n"
-              << "5. King Arthur's Round Table\n"
-              << "6. Killing Squares\n"
-              << "7. Poisoned Wine\n"
-              << "8. Colored Tromino Tiling\n"
-              << "\n"
-              << "0. Exit\n"
-              << "\n";
+    cout << "1. Coin Removal\n"
+         << "2. Domino Tiling\n"
+         << "3. Security Switches\n"
+         << "4. Point Coloring\n"
+         << "5. King Arthur's Round Table\n"
+         << "6. Killing Squares\n"
+         << "7. Poisoned Wine\n"
+         << "8. Colored Tromino Tiling\n"
+         << "\n"
+         << "0. Exit\n"
+         << "\n";
 }
 
 }  // namespace
@@ -69,11 +69,11 @@ int main() {
                 break;
             case 0:
                 running = false;
-                std::cout << "\nGoodbye!\n";
+                cout << "\nGoodbye!\n";
                 break;
             default:
                 // Unreachable: readIntInRange only returns 0..8.
-                std::cout << "Invalid choice. Please try again.\n";
+                cout << "Invalid choice. Please try again.\n";
                 break;
         }
     }

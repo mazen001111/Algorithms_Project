@@ -12,8 +12,8 @@ SwitchesResult turnOffSwitches(int n) {
 }
 
 // ===== Result -> text =====
-std::string formatSwitchesResult(const SwitchesResult& result) {
-    return "minMoves = " + std::to_string(result.minMoves) +
+string formatSwitchesResult(const SwitchesResult& result) {
+    return "minMoves = " + to_string(result.minMoves) +
            ", toggles = [" + utils::joinInts(result.toggles) + "]";
 }
 
@@ -25,7 +25,7 @@ void runTask3CustomInput() {
     int n = utils::readIntInRange("Enter the number of switches n (1..20): ", 1, 20);
 
     SwitchesResult result = turnOffSwitches(n);
-    std::cout << "\nResult: " << formatSwitchesResult(result) << '\n';
+    cout << "\nResult: " << formatSwitchesResult(result) << '\n';
 }
 
 // ===== Task menu =====

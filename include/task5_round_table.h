@@ -6,11 +6,14 @@
 //   seating: knights in order around the table (last sits next to first)
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <vector>
 
-std::vector<int> seatKnights(int n, const std::vector<std::vector<bool>>& friends);  // the algorithm
-std::string formatSeating(const std::vector<int>& seating);                         // result -> text
+using namespace std;
+
+vector<int> seatKnights(int n, const vector<vector<bool>>& friends);  // the algorithm
+string formatSeating(const vector<int>& seating);                         // result -> text
 
 void runTask5CustomInput();
 void runTask5Tests();  // in tests/task5_tests.cpp

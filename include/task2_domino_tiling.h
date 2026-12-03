@@ -6,8 +6,11 @@
 //   each Domino = the two squares it covers
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <vector>
+
+using namespace std;
 
 struct BoardCell {
     int row;
@@ -21,11 +24,11 @@ struct Domino {
 
 struct DominoTilingResult {
     bool possible = false;
-    std::vector<Domino> dominoes;
+    vector<Domino> dominoes;
 };
 
 DominoTilingResult tileDominoes(int n, BoardCell missing1, BoardCell missing2);  // the algorithm
-std::string formatDominoTilingResult(const DominoTilingResult& result);         // result -> text
+string formatDominoTilingResult(const DominoTilingResult& result);         // result -> text
 
 void runTask2CustomInput();
 void runTask2Tests();  // in tests/task2_tests.cpp

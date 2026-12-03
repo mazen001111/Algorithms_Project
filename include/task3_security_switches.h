@@ -4,16 +4,19 @@
 //   toggles: the switch toggled at each move, in order
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <vector>
 
+using namespace std;
+
 struct SwitchesResult {
     int minMoves = 0;
-    std::vector<int> toggles;
+    vector<int> toggles;
 };
 
 SwitchesResult turnOffSwitches(int n);                           // the algorithm
-std::string formatSwitchesResult(const SwitchesResult& result);  // result -> text
+string formatSwitchesResult(const SwitchesResult& result);  // result -> text
 
 void runTask3CustomInput();
 void runTask3Tests();  // in tests/task3_tests.cpp
