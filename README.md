@@ -1,124 +1,100 @@
 # EED461 Algorithms Project
 
-Our group project for **EED461 – Design and Analysis of Algorithms** (2026/2027), Ain Shams University.
+**EED461 – Design and Analysis of Algorithms (2026/2027)**
+Ain Shams University, Faculty of Engineering – Computer Engineering and Software Systems Program
 
-It's one C++ console program with eight problems. Each problem has to be solved with a specific
-algorithmic technique. You open the program, pick a task from the menu, and then either type
-your own input or run that task's test cases.
-
-## The eight tasks
-
-| # | Task | Technique | Owner |
-|---|------|-----------|-------|
-| 1 | Coin Removal | Greedy | Mazen Hesham |
-| 2 | Domino Tiling | Brute Force | Mohamed Ahmed Amin |
-| 3 | Security Switches | Decrease and Conquer | Hussein Mohamed Hussein |
-| 4 | Point Coloring | Iterative Improvement | Omar Saeed Ellithy |
-| 5 | King Arthur's Round Table | Dynamic Programming | Ahmed Eid Fares |
-| 6 | Killing Squares | Dynamic Programming | Ahmed Waleed Hussien |
-| 7 | Poisoned Wine | Divide and Conquer | Mohamed Ismail Mohamed |
-| 8 | Colored Tromino Tiling | Divide and Conquer | Kevin Osama Ayed |
-
-The full problem statements are in the official project PDF. Each task's header file in
-`include/` starts with that task's official function signature.
-
-## Your three files
-
-Every student works only in their own three files. For example, for Task 2:
-
-```
-include/task2_domino_tiling.h     <- the function signature and result types (already done)
-src/task2_domino_tiling.cpp       <- write your algorithm here
-tests/task2_tests.cpp             <- write your test cases here
-```
-
-Inside `src/taskN_....cpp`, look for the `TODO` in the function at the top. That's the only
-place your algorithm goes. Keep `cin` and `cout` out of it: the menu and the input screen
-are already done for you.
-
-Please don't change the shared files (`main.cpp`, `utils/`, `CMakeLists.txt`) without
-telling the team first.
-
-## How to run it (the easy way)
-
-All you need is the **g++** compiler. Nothing else: no CMake, and no special editor setup.
-
-- **Windows:** double-click **`run.bat`** in the project folder
-  (or type `.\run.bat` in a terminal opened in the project folder).
-- **Linux / macOS:** run `./run.sh` in a terminal opened in the project folder.
-
-The script compiles the whole project and then starts the program. Run it again every time
-you change your code. If the build fails, it shows the error and waits, so you can read it.
-
-> **Don't have g++ on Windows?** Install [MSYS2](https://www.msys2.org), open the
-> "MSYS2 MINGW64" terminal and run `pacman -S mingw-w64-x86_64-gcc`. Then add
-> `C:\msys64\mingw64\bin` to your PATH. To check it worked, open a new terminal:
-> `g++ --version` should print a version.
-
-<details>
-<summary>Other ways to build (CMake, VS Code, Visual Studio)</summary>
-
-With CMake and Ninja installed (`pip install cmake ninja`):
-
-```
-cmake --preset default
-cmake --build --preset default
-```
-
-Then run `.\build\algorithms_project.exe` (Windows) or `./build/algorithms_project`.
-
-- **VS Code:** install the **CMake Tools** extension, open the folder, pick the **Default**
-  preset, then press ▶ in the bottom status bar. Don't use the "Run C/C++ File" button.
-  It compiles only the open file, so it always fails.
-- **Visual Studio:** File → Open → Folder, select the project, then pick
-  `algorithms_project.exe` as the startup item and press ▶.
-
-</details>
-
-## Trying your task (example: Task 2)
-
-1. Get the latest code: `git pull`
-2. Double-click `run.bat` (or run `./run.sh`).
-3. Type `2` to open **Domino Tiling**.
-4. Type `1` to enter your own input. For example:
-   ```
-   Enter board size n (2..8): 4
-   Missing square 1 as "row col" (0..3): 0 0
-   Missing square 2 as "row col" (0..3): 3 2
-   ```
-   Your result is printed, then you're back in the task menu.
-5. Type `2` to run your test cases, or `0` to go back to the main menu.
-
-## Writing test cases
-
-Each test in `tests/taskN_tests.cpp` is one line, with:
-- the test number
-- a short description of the input
-- the expected output
-- the call to your function
-
-```cpp
-utils::checkTest(summary, 1, "n = 4, missing (0,0) and (3,2)",
-                 "possible = true, dominoes = [...]",                     // expected output
-                 formatDominoTilingResult(tileDominoes(4, {0, 0}, {3, 2}))); // actual output
-```
-
-- Leave the expected output as `""` until you've checked the answer by hand. The test then shows **PENDING**.
-- When the expected output matches the actual output exactly, the test shows **PASS**. Otherwise it shows **FAIL**.
-- The report needs at least **3 test cases** per task.
+This repository contains our solutions to the eight project tasks. Each task is solved with the
+algorithmic technique assigned in the project requirements. All eight tasks are in one C++17
+console program. From its menu you can run any task on your own input, or run that task's
+prepared test cases.
 
 ## Team
 
-| Task | Name | Student ID | Files |
-|------|------|------------|-------|
-| 1 – Coin Removal | Mazen Hesham Mohammed | 2300624 | `task1_*` |
-| 2 – Domino Tiling | Mohamed Ahmed Amin | 2300261 | `task2_*` |
-| 3 – Security Switches | Hussein Mohamed Hussein | 2301036 | `task3_*` |
-| 4 – Point Coloring | Omar Saeed Mohamed Ellithy | 2300241 | `task4_*` |
-| 5 – King Arthur's Round Table | Ahmed Eid Fares | 2300061 | `task5_*` |
-| 6 – Killing Squares | Ahmed Waleed Hussien | 2300682 | `task6_*` |
-| 7 – Poisoned Wine | Mohamed Ismail Mohamed | 2300532 | `task7_*` |
-| 8 – Colored Tromino Tiling | Kevin Osama Ayed | 2300358 | `task8_*` |
+| Task | Technique | Student | ID |
+|------|-----------|---------|----|
+| 1 – Coin Removal | Greedy | Mazen Hesham Mohammed | 2300624 |
+| 2 – Domino Tiling | Brute Force | Mohamed Ahmed Amin | 2300261 |
+| 3 – Security Switches | Decrease and Conquer | Hussein Mohamed Hussein | 2301036 |
+| 4 – Point Coloring | Iterative Improvement | Omar Saeed Mohamed Ellithy | 2300241 |
+| 5 – King Arthur's Round Table | Dynamic Programming | Ahmed Eid Fares | 2300061 |
+| 6 – Killing Squares | Dynamic Programming | Ahmed Waleed Hussien | 2300682 |
+| 7 – Poisoned Wine | Divide and Conquer | Mohamed Ismail Mohamed | 2300532 |
+| 8 – Colored Tromino Tiling | Divide and Conquer | Kevin Osama Ayed | 2300358 |
 
-Commit your own work with clear messages (for example `Task 2: add brute force tiling`).
-The course grades each student's commits.
+## Running the program
+
+The only requirement is a C++17 compiler (**g++**).
+
+- **Windows:** double-click **`run.bat`** in the project folder, or run `.\run.bat` from a terminal there.
+- **Linux / macOS:** run `./run.sh` from a terminal in the project folder.
+
+The script compiles the whole project and starts the program.
+
+Using the program:
+
+1. The main menu lists the eight tasks. Enter a number from `1` to `8` to open one, or `0` to exit.
+2. Inside a task:
+   - `1` **Enter Custom Input**: type your own input. It is checked against the problem's
+     constraints before the algorithm runs, then the result is printed.
+   - `2` **Run All Test Cases**: runs the task's prepared test cases. For each one it shows the
+     input, the expected and actual output, and PASS or FAIL, followed by a summary.
+   - `0` returns to the main menu.
+
+<details>
+<summary>Building with CMake instead</summary>
+
+```
+cmake -S . -B build
+cmake --build build
+```
+
+Then run `build/algorithms_project` (with Visual Studio: `build\Debug\algorithms_project.exe`).
+
+</details>
+
+## Where each solution is
+
+Each task has three files. The file names follow the task number:
+
+| Task | Algorithm (`src/`) | Function | Test cases (`tests/`) |
+|------|--------------------|----------|-----------------------|
+| 1 | `task1_coin_removal.cpp` | `removeCoins` | `task1_tests.cpp` |
+| 2 | `task2_domino_tiling.cpp` | `tileDominoes` | `task2_tests.cpp` |
+| 3 | `task3_security_switches.cpp` | `turnOffSwitches` | `task3_tests.cpp` |
+| 4 | `task4_point_coloring.cpp` | `colorPoints` | `task4_tests.cpp` |
+| 5 | `task5_round_table.cpp` | `seatKnights` | `task5_tests.cpp` |
+| 6 | `task6_killing_squares.cpp` | `breakAllSquares` | `task6_tests.cpp` |
+| 7 | `task7_poisoned_wine.cpp` | `designWineTests` | `task7_tests.cpp` |
+| 8 | `task8_tromino_tiling.cpp` | `tileTromino` | `task8_tests.cpp` |
+
+- **`src/taskN_*.cpp`: the algorithm.** It is the first function in the file, under the
+  heading `===== The algorithm`, together with any helper functions it uses. It only
+  takes parameters and returns a result. It never reads input or prints anything.
+- **`include/taskN_*.h`: the interface.** It holds the function signature, which matches the
+  official one in the requirements, plus the result types and a short note on how inputs and
+  outputs are represented.
+- **`tests/taskN_tests.cpp`: the test cases.** Each test gives the input, the expected output,
+  and the call to the algorithm.
+
+### Supporting code (input/output only, not part of the solutions)
+
+These files only handle the console and the build. They contain no problem-solving logic:
+
+| File | Purpose |
+|------|---------|
+| `src/main.cpp` | The main menu |
+| `src/utils/console_utils.cpp`, `include/utils/console_utils.h` | Reading and validating keyboard input, the task submenu |
+| `src/utils/test_utils.cpp`, `include/utils/test_utils.h` | Printing PASS / FAIL and the test summary |
+| In each `src/taskN_*.cpp`, below the algorithm | `format...()` turns a result into text; `runTaskNCustomInput()` reads the user's input; `runTaskN()` is the task menu |
+| `run.bat`, `run.sh`, `CMakeLists.txt`, `CMakePresets.json` | Building and running |
+
+## Conventions
+
+- All indices (rows, columns, positions, knights, barrels, testers) are **zero-based**.
+- Each header starts with the official function signature from the requirements. Where the
+  official output needed a concrete C++ form, the header explains the choice. For example, in
+  Task 6 each toothpick also records whether it is horizontal or vertical, because a
+  `(row, col)` pair alone does not say which.
+- A few inputs have an upper limit in custom-input mode only, to keep the console output
+  readable: Task 3 `n ≤ 20`, Task 6 `n ≤ 10`, Task 8 `n ≤ 6`. These limits are not part of
+  the problems.
