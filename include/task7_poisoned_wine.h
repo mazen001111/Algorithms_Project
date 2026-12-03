@@ -1,4 +1,4 @@
-// Task 7 - Poisoned Wine | Technique: Divide and Conquer | Owner: Student 7
+// Task 7 - Poisoned Wine | Technique: Divide and Conquer | Owner: Mohamed Ismail Mohamed
 // Official: designWineTests(testers: int) -> (possible: bool, schedule, decoder)
 //   1000 barrels (0..999), poison kills exactly 30 days after tasting, feast on day 35
 //   schedule: "tester T tastes these barrels on day D"

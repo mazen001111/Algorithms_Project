@@ -1,4 +1,4 @@
-// Task 4 - Point Coloring | Technique: Iterative Improvement | Owner: Student 4
+// Task 4 - Point Coloring | Technique: Iterative Improvement | Owner: Omar Saeed Ellithy
 // Official: colorPoints(n: int, points: (x, y)[]) -> colors: char[]
 //   points: n distinct integer (x, y)
 //   colors[i] is 'B' (black) or 'W' (white) for points[i]

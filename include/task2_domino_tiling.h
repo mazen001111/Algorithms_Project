@@ -1,4 +1,4 @@
-// Task 2 - Domino Tiling | Technique: Brute Force | Owner: Student 2
+// Task 2 - Domino Tiling | Technique: Brute Force | Owner: Mohamed Ahmed Amin
 // Official: tileDominoes(n: int, missing1: (row, col), missing2: (row, col))
 //               -> (possible: bool, dominoes: (row, col)[])
 //   n x n board, 2 <= n <= 8, zero-based (row, col)

@@ -1,4 +1,4 @@
-// Task 6 - Killing Squares | Technique: Dynamic Programming | Owner: Student 6
+// Task 6 - Killing Squares | Technique: Dynamic Programming | Owner: Ahmed Waleed Hussien
 // Official: breakAllSquares(n: int) -> removedToothpicks: (row, col)[]
 //   (row, col) alone can't say if a toothpick is horizontal or vertical, so we add it:
 //   horizontal (row, col) = top edge of unit square (row, col)   row 0..n, col 0..n-1

@@ -1,4 +1,4 @@
-// Task 8 - Colored Tromino Tiling | Technique: Divide and Conquer | Owner: Student 8
+// Task 8 - Colored Tromino Tiling | Technique: Divide and Conquer | Owner: Kevin Osama Ayed
 // Official: tileTromino(n: int, missingRow: int, missingCol: int) -> tiles: Tromino[]
 //   board is 2^n x 2^n, n > 1, zero-based (row, col)
 //   each Tromino = its 3 squares + a color 0, 1 or 2

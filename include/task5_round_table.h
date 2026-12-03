@@ -1,4 +1,4 @@
-// Task 5 - King Arthur's Round Table | Technique: Dynamic Programming | Owner: Student 5
+// Task 5 - King Arthur's Round Table | Technique: Dynamic Programming | Owner: Ahmed Eid Fares
 // Official: seatKnights(n: int, friends: bool[][]) -> seating: int[]
 //   knights are 0..n-1, n > 2
 //   friends[i][j] == true means i and j are friends (mutual)
