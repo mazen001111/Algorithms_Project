@@ -4,52 +4,37 @@
 
 #include "utils/console_utils.h"
 
-// ----- Core algorithm --------------------------------------------------------
-
+// ===== The algorithm (Student 6) =====
 KillingSquaresResult breakAllSquares(int n) {
-    // TODO(Student 6): Implement the Dynamic Programming algorithm.
-    //   - Use only `n`; never read from std::cin or print here.
-    //   - Fill result.removedToothpicks with a minimum-size set of toothpicks whose
-    //     removal breaks the boundary of every square of every size.
-    (void)n;  // Remove this line once `n` is used.
-
     KillingSquaresResult result;
+    // TODO(Student 6): Dynamic Programming algorithm. Use `n`, fill `result`. No cin/cout here.
     return result;
 }
 
-// ----- Output formatting -----------------------------------------------------
-
+// ===== Result -> text =====
 std::string formatKillingSquaresResult(const KillingSquaresResult& result) {
-    std::string text = "removed = " + std::to_string(result.removedToothpicks.size()) +
-                       ", toothpicks = [";
-    for (std::size_t i = 0; i < result.removedToothpicks.size(); ++i) {
-        const Toothpick& toothpick = result.removedToothpicks[i];
-        if (i > 0) {
-            text += ", ";
-        }
-        text += (toothpick.orientation == ToothpickOrientation::Horizontal ? "H" : "V");
-        text += "(" + std::to_string(toothpick.row) + "," + std::to_string(toothpick.col) + ")";
+    std::string text = "removed = " + std::to_string(result.removedToothpicks.size()) + ", toothpicks = [";
+    for (size_t i = 0; i < result.removedToothpicks.size(); i++) {
+        const Toothpick& t = result.removedToothpicks[i];
+        if (i > 0) text += ", ";
+        text += (t.horizontal ? "H(" : "V(") + std::to_string(t.row) + "," + std::to_string(t.col) + ")";
     }
     return text + "]";
 }
 
-// ----- Custom input ----------------------------------------------------------
-
+// ===== Custom input =====
 void runTask6CustomInput() {
     utils::printBanner("KILLING SQUARES - CUSTOM INPUT");
 
-    const int n = utils::readIntInRange(
-        "Enter the board size n (" + std::to_string(kMinKillingSquaresN) + ".." +
-            std::to_string(kMaxKillingSquaresN) + "): ",
-        kMinKillingSquaresN, kMaxKillingSquaresN);
+    // 10 is only a practical limit for the console.
+    int n = utils::readIntInRange("Enter the board size n (1..10): ", 1, 10);
 
-    const KillingSquaresResult result = breakAllSquares(n);
+    KillingSquaresResult result = breakAllSquares(n);
     std::cout << "\nResult: " << formatKillingSquaresResult(result) << '\n'
-              << "(H = horizontal, V = vertical; see include/task6_killing_squares.h)\n";
+              << "(H = horizontal, V = vertical)\n";
 }
 
-// ----- Task submenu ----------------------------------------------------------
-
+// ===== Task menu =====
 void runTask6() {
     utils::runTaskMenu("KILLING SQUARES", runTask6CustomInput, runTask6Tests);
 }

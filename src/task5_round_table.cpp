@@ -1,108 +1,66 @@
 #include "task5_round_table.h"
 
 #include <iostream>
-#include <limits>
 
 #include "utils/console_utils.h"
 
-// ----- Core algorithm --------------------------------------------------------
-
-SeatingResult seatKnights(const FriendshipMatrix& friends) {
-    // TODO(Student 5): Implement the Dynamic Programming algorithm.
-    //   - Use only `friends`; never read from std::cin or print here.
-    //   - Fill result.seating with all knights 0..n-1 in circular order so that
-    //     every pair of neighbours (including the last and the first) are friends.
-    (void)friends;  // Remove this line once `friends` is used.
-
+// ===== The algorithm (Student 5) =====
+SeatingResult seatKnights(const std::vector<std::vector<bool>>& friends) {
     SeatingResult result;
+    // TODO(Student 5): Dynamic Programming algorithm. Use `friends`, fill `result`. No cin/cout here.
     return result;
 }
 
-// ----- Output formatting -----------------------------------------------------
-
+// ===== Result -> text =====
 std::string formatSeatingResult(const SeatingResult& result) {
     return "seating = [" + utils::joinInts(result.seating) + "]";
 }
 
-// ----- Input validation ------------------------------------------------------
+// ===== Custom input =====
 
-std::string validateFriendshipMatrix(const FriendshipMatrix& friends) {
-    const int n = static_cast<int>(friends.size());
-    if (n < kMinKnights) {
-        return "There must be more than 2 knights.";
-    }
-    for (int i = 0; i < n; ++i) {
-        if (static_cast<int>(friends[i].size()) != n) {
-            return "The friendship matrix must be n x n.";
-        }
-    }
-    for (int i = 0; i < n; ++i) {
-        int friendCount = 0;
-        for (int j = 0; j < n; ++j) {
-            if (i == j) {
-                continue;
-            }
+// Returns "" if the matrix follows the problem rules, otherwise the reason it doesn't.
+static std::string checkFriends(const std::vector<std::vector<bool>>& friends) {
+    int n = (int)friends.size();
+    for (int i = 0; i < n; i++) {
+        int count = 0;
+        for (int j = 0; j < n; j++) {
+            if (i == j) continue;
             if (friends[i][j] != friends[j][i]) {
-                return "Friendship must be mutual: entries (" + std::to_string(i) + "," +
-                       std::to_string(j) + ") and (" + std::to_string(j) + "," +
-                       std::to_string(i) + ") differ.";
+                return "friendship must be mutual (check rows " + std::to_string(i) + " and " + std::to_string(j) + ").";
             }
-            if (friends[i][j]) {
-                ++friendCount;
-            }
+            if (friends[i][j]) count++;
         }
-        if (2 * friendCount < n) {
-            return "Knight " + std::to_string(i) + " has " + std::to_string(friendCount) +
-                   " friend(s); each knight must be friends with at least half of the n knights.";
+        if (2 * count < n) {
+            return "knight " + std::to_string(i) + " must be friends with at least half of the knights.";
         }
     }
     return "";
 }
 
-// ----- Custom input ----------------------------------------------------------
-
-namespace {
-
-FriendshipMatrix readFriendshipMatrix(int n) {
-    std::cout << "Enter the friendship matrix: " << n << " rows of " << n
-              << " values (1 = friends, 0 = enemies). The diagonal is ignored.\n";
-
-    FriendshipMatrix friends(n, std::vector<bool>(n, false));
-    for (int i = 0; i < n; ++i) {
-        const std::vector<int> row =
-            utils::readIntsOnLine("Row " + std::to_string(i) + ": ", n, 0, 1);
-        for (int j = 0; j < n; ++j) {
-            friends[i][j] = (row[j] == 1);
-        }
-    }
-    return friends;
-}
-
-}  // namespace
-
 void runTask5CustomInput() {
     utils::printBanner("ROUND TABLE - CUSTOM INPUT");
 
     while (true) {
-        const int n = utils::readIntInRange(
-            "Enter the number of knights n (>= " + std::to_string(kMinKnights) + "): ",
-            kMinKnights, std::numeric_limits<int>::max());
+        int n = utils::readIntInRange("Enter the number of knights n (3..100): ", 3, 100);
 
-        const FriendshipMatrix friends = readFriendshipMatrix(n);
-        const std::string error = validateFriendshipMatrix(friends);
-        if (!error.empty()) {
-            std::cout << "Invalid input: " << error << "\nPlease enter the data again.\n\n";
-            continue;
+        std::cout << "Enter " << n << " rows of " << n << " values (1 = friends, 0 = enemies).\n";
+        std::vector<std::vector<bool>> friends(n, std::vector<bool>(n, false));
+        for (int i = 0; i < n; i++) {
+            std::vector<int> row = utils::readIntsOnLine("Row " + std::to_string(i) + ": ", n, 0, 1);
+            for (int j = 0; j < n; j++) friends[i][j] = (row[j] == 1);
         }
 
-        const SeatingResult result = seatKnights(friends);
-        std::cout << "\nResult: " << formatSeatingResult(result) << '\n';
-        return;
+        std::string error = checkFriends(friends);
+        if (error.empty()) {
+            SeatingResult result = seatKnights(friends);
+            std::cout << "\nResult: " << formatSeatingResult(result) << '\n';
+            return;
+        }
+        std::cout << "Invalid input: " << error << " Please enter the data again.\n\n";
     }
 }
 
-// ----- Task submenu ----------------------------------------------------------
-
+// ===== Task menu =====
 void runTask5() {
     utils::runTaskMenu("KING ARTHUR'S ROUND TABLE", runTask5CustomInput, runTask5Tests);
 }

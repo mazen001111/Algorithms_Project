@@ -4,84 +4,51 @@
 
 #include "utils/console_utils.h"
 
-// ----- Core algorithm --------------------------------------------------------
-
+// ===== The algorithm (Student 2) =====
 DominoTilingResult tileDominoes(int n, BoardCell missing1, BoardCell missing2) {
-    // TODO(Student 2): Implement the Brute Force algorithm.
-    //   - Use only the parameters; never read from std::cin or print here.
-    //   - Set result.possible; when possible, fill result.dominoes with one valid tiling.
-    (void)n;  // Remove these lines once the parameters are used.
-    (void)missing1;
-    (void)missing2;
-
     DominoTilingResult result;
+    // TODO(Student 2): Brute Force algorithm. Use the parameters, fill `result`. No cin/cout here.
     return result;
 }
 
-// ----- Output formatting -----------------------------------------------------
-
-namespace {
-
-std::string formatCell(const BoardCell& cell) {
+// ===== Result -> text =====
+static std::string cellText(const BoardCell& cell) {
     return "(" + std::to_string(cell.row) + "," + std::to_string(cell.col) + ")";
 }
 
-}  // namespace
-
 std::string formatDominoTilingResult(const DominoTilingResult& result) {
-    std::string text = std::string("possible = ") + (result.possible ? "true" : "false") +
-                       ", dominoes = [";
-    for (std::size_t i = 0; i < result.dominoes.size(); ++i) {
-        if (i > 0) {
-            text += ", ";
-        }
-        text += formatCell(result.dominoes[i].first) + "-" + formatCell(result.dominoes[i].second);
+    std::string text = std::string("possible = ") + (result.possible ? "true" : "false") + ", dominoes = [";
+    for (size_t i = 0; i < result.dominoes.size(); i++) {
+        if (i > 0) text += ", ";
+        text += cellText(result.dominoes[i].first) + "-" + cellText(result.dominoes[i].second);
     }
     return text + "]";
 }
 
-// ----- Custom input ----------------------------------------------------------
-
-namespace {
-
-BoardCell readCell(const std::string& label, int n) {
-    const std::vector<int> values =
-        utils::readIntsOnLine("Enter " + label + " as \"row col\" (0.." + std::to_string(n - 1) + "): ",
-                              2, 0, n - 1);
-    return BoardCell{values[0], values[1]};
-}
-
-}  // namespace
-
+// ===== Custom input =====
 void runTask2CustomInput() {
     utils::printBanner("DOMINO TILING - CUSTOM INPUT");
 
-    const int n = utils::readIntInRange(
-        "Enter board size n (" + std::to_string(kDominoMinBoardSize) + ".." +
-            std::to_string(kDominoMaxBoardSize) + "): ",
-        kDominoMinBoardSize, kDominoMaxBoardSize);
+    int n = utils::readIntInRange("Enter board size n (2..8): ", 2, 8);
+    std::string range = "(0.." + std::to_string(n - 1) + "): ";
 
-    BoardCell missing1;
-    BoardCell missing2;
     while (true) {
-        missing1 = readCell("missing square 1", n);
-        missing2 = readCell("missing square 2", n);
+        std::vector<int> a = utils::readIntsOnLine("Missing square 1 as \"row col\" " + range, 2, 0, n - 1);
+        std::vector<int> b = utils::readIntsOnLine("Missing square 2 as \"row col\" " + range, 2, 0, n - 1);
 
-        if (missing1 == missing2) {
+        if (a == b) {
             std::cout << "The two missing squares must be different.\n";
-        } else if ((missing1.row + missing1.col) % 2 == (missing2.row + missing2.col) % 2) {
+        } else if ((a[0] + a[1]) % 2 == (b[0] + b[1]) % 2) {
             std::cout << "The two missing squares must have opposite colors.\n";
         } else {
-            break;
+            DominoTilingResult result = tileDominoes(n, {a[0], a[1]}, {b[0], b[1]});
+            std::cout << "\nResult: " << formatDominoTilingResult(result) << '\n';
+            return;
         }
     }
-
-    const DominoTilingResult result = tileDominoes(n, missing1, missing2);
-    std::cout << "\nResult: " << formatDominoTilingResult(result) << '\n';
 }
 
-// ----- Task submenu ----------------------------------------------------------
-
+// ===== Task menu =====
 void runTask2() {
     utils::runTaskMenu("DOMINO TILING", runTask2CustomInput, runTask2Tests);
 }

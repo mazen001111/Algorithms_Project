@@ -56,9 +56,9 @@ add_executable(algorithms_project
 target_include_directories(algorithms_project PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 if(MSVC)
-    target_compile_options(algorithms_project PRIVATE /W4 /permissive- /utf-8)
+    target_compile_options(algorithms_project PRIVATE /W3 /permissive- /utf-8)
 else()
-    target_compile_options(algorithms_project PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(algorithms_project PRIVATE -Wall)
 endif()
 
 # MinGW: link the C++ runtime statically so the .exe runs outside the MinGW shell.

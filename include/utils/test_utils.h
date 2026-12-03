@@ -1,23 +1,9 @@
-// Shared helpers for the automated test runners in tests/.
-//
-// Each tests/taskN_tests.cpp builds its own test cases, calls the real algorithm,
-// and uses these helpers to print a uniform PASS / FAIL / PENDING report and summary.
-//
-// PENDING means the test case has no verified expected result yet. Task owners
-// replace PENDING cases with verified expected results as they implement their task.
-//
-// Shared file - changes here affect all eight tasks. Coordinate with the team first.
+// Shared helpers for the test files in tests/. (Shared file - ask the team before changing.)
 #pragma once
 
 #include <string>
 
 namespace utils {
-
-enum class TestStatus {
-    Pass,
-    Fail,
-    Pending  // expected result not defined yet
-};
 
 struct TestSummary {
     int total = 0;
@@ -26,25 +12,17 @@ struct TestSummary {
     int pending = 0;
 };
 
-// Text shown in the "Expected:" line while a test has no verified expected result.
-extern const char* const kExpectedNotDefined;
-
-// Converts a comparison outcome into PASS / FAIL.
-TestStatus statusFrom(bool passed);
-
-// Prints the "===== <TITLE> =====" header of a test run.
+// Prints the "===== TITLE =====" header of a test run.
 void printTestHeader(const std::string& title);
 
-// Prints one test block and records its status in the summary.
-void reportTestResult(TestSummary& summary,
-                      int testNumber,
-                      const std::string& description,
-                      const std::string& input,
-                      const std::string& expected,
-                      const std::string& actual,
-                      TestStatus status);
+// Prints one test and counts it in the summary:
+//   expected == ""        -> PENDING (no verified expected result yet)
+//   expected == actual    -> PASS
+//   otherwise             -> FAIL
+void checkTest(TestSummary& summary, int number, const std::string& input,
+               const std::string& expected, const std::string& actual);
 
-// Prints the final totals.
+// Prints Total / Passed / Failed / Pending.
 void printTestSummary(const TestSummary& summary);
 
 }  // namespace utils

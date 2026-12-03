@@ -6,63 +6,36 @@
 
 namespace utils {
 
-const char* const kExpectedNotDefined = "(not defined yet - TODO)";
-
-namespace {
-
-const char* statusText(TestStatus status) {
-    switch (status) {
-        case TestStatus::Pass:
-            return "PASS";
-        case TestStatus::Fail:
-            return "FAIL";
-        case TestStatus::Pending:
-        default:
-            return "PENDING (no verified expected result yet)";
-    }
-}
-
-}  // namespace
-
-TestStatus statusFrom(bool passed) {
-    return passed ? TestStatus::Pass : TestStatus::Fail;
-}
-
 void printTestHeader(const std::string& title) {
     printBanner(title);
 }
 
-void reportTestResult(TestSummary& summary,
-                      int testNumber,
-                      const std::string& description,
-                      const std::string& input,
-                      const std::string& expected,
-                      const std::string& actual,
-                      TestStatus status) {
-    if (testNumber > 1) {
+void checkTest(TestSummary& summary, int number, const std::string& input,
+               const std::string& expected, const std::string& actual) {
+    if (number > 1) {
         std::cout << '\n';
         printSeparator('-');
         std::cout << '\n';
     }
 
-    std::cout << "Running Test " << testNumber << "... " << description << '\n'
-              << "Input:    " << input << '\n'
-              << "Expected: " << expected << '\n'
-              << "Actual:   " << actual << '\n'
-              << "Status:   " << statusText(status) << '\n';
-
-    ++summary.total;
-    switch (status) {
-        case TestStatus::Pass:
-            ++summary.passed;
-            break;
-        case TestStatus::Fail:
-            ++summary.failed;
-            break;
-        case TestStatus::Pending:
-            ++summary.pending;
-            break;
+    std::string status;
+    if (expected.empty()) {
+        status = "PENDING (no verified expected result yet)";
+        summary.pending++;
+    } else if (expected == actual) {
+        status = "PASS";
+        summary.passed++;
+    } else {
+        status = "FAIL";
+        summary.failed++;
     }
+    summary.total++;
+
+    std::cout << "Running Test " << number << "...\n"
+              << "Input:    " << input << '\n'
+              << "Expected: " << (expected.empty() ? "(not defined yet - TODO)" : expected) << '\n'
+              << "Actual:   " << actual << '\n'
+              << "Status:   " << status << '\n';
 }
 
 void printTestSummary(const TestSummary& summary) {

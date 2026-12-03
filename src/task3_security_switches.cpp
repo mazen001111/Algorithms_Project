@@ -4,41 +4,31 @@
 
 #include "utils/console_utils.h"
 
-// ----- Core algorithm --------------------------------------------------------
-
+// ===== The algorithm (Student 3) =====
 SwitchesResult turnOffSwitches(int n) {
-    // TODO(Student 3): Implement the Decrease and Conquer algorithm.
-    //   - Use only `n`; never read from std::cin or print here.
-    //   - Fill result.minMoves and result.toggles (zero-based switch indices).
-    (void)n;  // Remove this line once `n` is used.
-
     SwitchesResult result;
+    // TODO(Student 3): Decrease and Conquer algorithm. Use `n`, fill `result`. No cin/cout here.
     return result;
 }
 
-// ----- Output formatting -----------------------------------------------------
-
+// ===== Result -> text =====
 std::string formatSwitchesResult(const SwitchesResult& result) {
     return "minMoves = " + std::to_string(result.minMoves) +
            ", toggles = [" + utils::joinInts(result.toggles) + "]";
 }
 
-// ----- Custom input ----------------------------------------------------------
-
+// ===== Custom input =====
 void runTask3CustomInput() {
     utils::printBanner("SECURITY SWITCHES - CUSTOM INPUT");
 
-    const int n = utils::readIntInRange(
-        "Enter the number of switches n (" + std::to_string(kMinSwitches) + ".." +
-            std::to_string(kMaxSwitches) + "): ",
-        kMinSwitches, kMaxSwitches);
+    // 20 is only a practical limit (the number of moves grows very fast).
+    int n = utils::readIntInRange("Enter the number of switches n (1..20): ", 1, 20);
 
-    const SwitchesResult result = turnOffSwitches(n);
+    SwitchesResult result = turnOffSwitches(n);
     std::cout << "\nResult: " << formatSwitchesResult(result) << '\n';
 }
 
-// ----- Task submenu ----------------------------------------------------------
-
+// ===== Task menu =====
 void runTask3() {
     utils::runTaskMenu("SECURITY SWITCHES", runTask3CustomInput, runTask3Tests);
 }

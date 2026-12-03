@@ -39,7 +39,7 @@ more natural (official requirement).
 | 2 | `DominoTilingResult tileDominoes(int n, BoardCell missing1, BoardCell missing2)` |
 | 3 | `SwitchesResult turnOffSwitches(int n)` |
 | 4 | `PointColoringResult colorPoints(const std::vector<Point>& points)` |
-| 5 | `SeatingResult seatKnights(const FriendshipMatrix& friends)` |
+| 5 | `SeatingResult seatKnights(const std::vector<std::vector<bool>>& friends)` |
 | 6 | `KillingSquaresResult breakAllSquares(int n)` |
 | 7 | `WineTestPlan designWineTests(int testers)` |
 | 8 | `TrominoTilingResult tileTromino(int n, int missingRow, int missingCol)` |
@@ -55,10 +55,10 @@ The full notes are at the top of each header in `include/`. In short:
 - **Task 3:** switch `0` is the leftmost, `n-1` the rightmost. `toggles` lists the switch toggled at each move.
 - **Task 4:** integer coordinates. `colors[i]` is `'B'` or `'W'` for `points[i]`. Input points must be distinct.
 - **Task 5:** `friends` is an `n x n` `std::vector<std::vector<bool>>`. Input is checked: `n > 2`, symmetric, and each knight has at least `n/2` friends. `seating` is the circular order.
-- **Task 6:** a toothpick is `(orientation, row, col)`, because `(row, col)` alone cannot tell horizontal from vertical. See `include/task6_killing_squares.h` for the coordinate system.
+- **Task 6:** a toothpick is `(horizontal, row, col)`, because `(row, col)` alone cannot tell horizontal from vertical. See `include/task6_killing_squares.h` for the coordinate system.
 - **Task 7:** barrels `0..999`, day 0 = today, feast on day 35. `schedule` is a list of "tester T tastes barrels B on day D". `decoder` maps each tester's death day (or `-1`) to the poisoned barrel.
 - **Task 8:** a `Tromino` holds its three cells and a color `0..2`.
-- **Practical input limits** that are *not* in the spec, there only to keep console output readable: Task 3 `n <= 20`, Task 6 `n <= 10`, Task 8 `n <= 6`. Each limit is a named constant in its header, so the owner can change it.
+- **Practical input limits** that are *not* in the spec, there only to keep console output readable: Task 3 `n <= 20`, Task 6 `n <= 10`, Task 8 `n <= 6`. Each limit is a number in that task's custom-input function, so the owner can change it.
 
 ## Project structure
 
@@ -169,7 +169,7 @@ Tests are ordinary C++ files compiled into the same executable, so no extra fram
 is needed. To run them, open a task and choose **2. Run All Test Cases**. Each test prints:
 
 ```
-Running Test 1... <description>
+Running Test 1...
 Input:    ...
 Expected: ...
 Actual:   ...
@@ -178,11 +178,17 @@ Status:   PASS | FAIL | PENDING
 
 followed by a summary (Total / Passed / Failed / Pending).
 
-**To add or complete a test** (task owners), edit `buildTestCases()` in `tests/taskN_tests.cpp`:
+**To add or complete a test** (task owners), edit `tests/taskN_tests.cpp`. Each test is one call:
 
-- Put the input in the test case.
-- Set `expected` only to a result you have **verified by hand**. While it is `std::nullopt`, the test reports PENDING.
-- If many answers are valid (tilings, colorings, seatings...), replace the exact comparison in `resultsMatch()` with a validator that checks the answer obeys the problem rules.
+```cpp
+utils::checkTest(summary, 1, "coins = THHTHH",              // number, input description
+                 "possible = true, flips = [1, 4, 0]",      // expected output ("" = PENDING)
+                 formatCoinRemovalResult(removeCoins({'T','H','H','T','H','H'})));  // actual output
+```
+
+- Write the expected output only after you have **verified it by hand**. An empty `""` reports PENDING.
+- The expected text must match the task's `format...Result()` output exactly.
+- If many answers are valid (tilings, colorings, seatings...), an exact text match may mark a correct but different answer as FAIL. If that happens, add your own small checker.
 - The report needs at least three test cases per task.
 
 ## Team members and responsibilities
