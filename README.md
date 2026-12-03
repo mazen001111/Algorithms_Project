@@ -39,35 +39,47 @@ are already done for you.
 Please don't change the shared files (`main.cpp`, `utils/`, `CMakeLists.txt`) without
 telling the team first.
 
-## How to build and run
+## How to run it (the easy way)
 
-You need a C++17 compiler (g++, clang or Visual Studio) and CMake. If you don't have CMake
-and Ninja, install both with `pip install cmake ninja`.
+All you need is the **g++** compiler. Nothing else: no CMake, and no special editor setup.
 
-From the project folder:
+- **Windows:** double-click **`run.bat`** in the project folder
+  (or type `.\run.bat` in a terminal opened in the project folder).
+- **Linux / macOS:** run `./run.sh` in a terminal opened in the project folder.
+
+The script compiles the whole project and then starts the program. Run it again every time
+you change your code. If the build fails, it shows the error and waits, so you can read it.
+
+> **Don't have g++ on Windows?** Install [MSYS2](https://www.msys2.org), open the
+> "MSYS2 MINGW64" terminal and run `pacman -S mingw-w64-x86_64-gcc`. Then add
+> `C:\msys64\mingw64\bin` to your PATH. To check it worked, open a new terminal:
+> `g++ --version` should print a version.
+
+<details>
+<summary>Other ways to build (CMake, VS Code, Visual Studio)</summary>
+
+With CMake and Ninja installed (`pip install cmake ninja`):
 
 ```
 cmake --preset default
 cmake --build --preset default
 ```
 
-Then start the program:
+Then run `.\build\algorithms_project.exe` (Windows) or `./build/algorithms_project`.
 
-- **Windows:** `.\build\algorithms_project.exe`
-- **Linux / macOS:** `./build/algorithms_project`
+- **VS Code:** install the **CMake Tools** extension, open the folder, pick the **Default**
+  preset, then press ▶ in the bottom status bar. Don't use the "Run C/C++ File" button.
+  It compiles only the open file, so it always fails.
+- **Visual Studio:** File → Open → Folder, select the project, then pick
+  `algorithms_project.exe` as the startup item and press ▶.
 
-> No Ninja? Use `cmake -S . -B build` then `cmake --build build` instead.
-> With Visual Studio, the program ends up in `build\Debug\`.
-
-**In VS Code:** install the **CMake Tools** extension, open the folder, pick the
-**Default** preset when asked, then press ▶ in the bottom status bar.
-Don't use the "Run C/C++ File" button. It compiles only the open file, so it always fails.
+</details>
 
 ## Trying your task (example: Task 2)
 
 1. Get the latest code: `git pull`
-2. Build: `cmake --build --preset default`. Do this every time you change your code.
-3. Run the program and type `2` to open **Domino Tiling**.
+2. Double-click `run.bat` (or run `./run.sh`).
+3. Type `2` to open **Domino Tiling**.
 4. Type `1` to enter your own input. For example:
    ```
    Enter board size n (2..8): 4

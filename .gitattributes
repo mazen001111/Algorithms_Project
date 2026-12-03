@@ -1,0 +1,3 @@
+# Keep the run scripts working on every OS, whatever the member's Git settings are.
+*.bat text eol=crlf
+*.sh  text eol=lf
