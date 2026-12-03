@@ -1,4 +1,4 @@
-// EED461 Algorithms Project - application entry point.
+// CSE431s Algorithms Project - application entry point.
 //
 // main() only handles navigation: it shows the main menu in a loop and calls the
 // selected task's submenu (runTask1() .. runTask8()). All algorithms live in their
@@ -19,7 +19,7 @@
 namespace {
 
 void printMainMenu() {
-    utils::printBanner("EED461 ALGORITHMS PROJECT");
+    utils::printBanner("CSE431s ALGORITHMS PROJECT");
     cout << "1. Coin Removal\n"
          << "2. Domino Tiling\n"
          << "3. Security Switches\n"

@@ -1,6 +1,6 @@
-# EED461 Algorithms Project
+# CSE431s Algorithms Project
 
-**EED461 – Design and Analysis of Algorithms (2026/2027)**
+**CSE431s (UG2023) – Design and Analysis of Algorithms (2026/2027)**
 Ain Shams University, Faculty of Engineering – Computer Engineering and Software Systems Program
 
 This repository contains our solutions to the eight project tasks. Each task is solved with the

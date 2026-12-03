@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.15)
 
 project(AlgorithmsProject
     VERSION 0.1.0
-    DESCRIPTION "EED461 Design and Analysis of Algorithms - group project"
+    DESCRIPTION "CSE431s (UG2023) Design and Analysis of Algorithms - group project"
     LANGUAGES CXX)
 
 # ----- C++ standard -----------------------------------------------------------
