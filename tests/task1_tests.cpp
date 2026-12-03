@@ -11,15 +11,15 @@ void runTask1Tests() {
 
     // Test 1: example row from the project statement
     utils::checkTest(summary, 1, "coins = THHTHH", "",
-                     formatCoinRemovalResult(removeCoins({'T', 'H', 'H', 'T', 'H', 'H'})));
+                     formatCoinRemovalResult(removeCoins(6, {'T', 'H', 'H', 'T', 'H', 'H'})));
 
     // Test 2: TODO(Student 1) replace with your own case
     utils::checkTest(summary, 2, "coins = H", "",
-                     formatCoinRemovalResult(removeCoins({'H'})));
+                     formatCoinRemovalResult(removeCoins(1, {'H'})));
 
     // Test 3: TODO(Student 1) replace with your own case
     utils::checkTest(summary, 3, "coins = TTT", "",
-                     formatCoinRemovalResult(removeCoins({'T', 'T', 'T'})));
+                     formatCoinRemovalResult(removeCoins(3, {'T', 'T', 'T'})));
 
     utils::printTestSummary(summary);
 }

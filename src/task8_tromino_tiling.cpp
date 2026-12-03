@@ -5,17 +5,17 @@
 #include "utils/console_utils.h"
 
 // ===== The algorithm (Student 8) =====
-TrominoTilingResult tileTromino(int n, int missingRow, int missingCol) {
-    TrominoTilingResult result;
-    // TODO(Student 8): Divide and Conquer algorithm. Use the parameters, fill `result`. No cin/cout here.
-    return result;
+std::vector<Tromino> tileTromino(int n, int missingRow, int missingCol) {
+    std::vector<Tromino> tiles;
+    // TODO(Student 8): Divide and Conquer algorithm. Use the parameters, fill `tiles`. No cin/cout here.
+    return tiles;
 }
 
 // ===== Result -> text =====
-std::string formatTrominoTilingResult(const TrominoTilingResult& result) {
-    std::string text = "tiles = " + std::to_string(result.tiles.size()) + " [";
-    for (size_t i = 0; i < result.tiles.size(); i++) {
-        const Tromino& tile = result.tiles[i];
+std::string formatTiles(const std::vector<Tromino>& tiles) {
+    std::string text = "tiles = " + std::to_string(tiles.size()) + " [";
+    for (size_t i = 0; i < tiles.size(); i++) {
+        const Tromino& tile = tiles[i];
         if (i > 0) text += ", ";
         text += "{";
         for (int c = 0; c < 3; c++) {
@@ -37,9 +37,9 @@ void runTask8CustomInput() {
     std::string prompt = "Missing square as \"row col\" (0.." + std::to_string(size - 1) + "): ";
     std::vector<int> missing = utils::readIntsOnLine(prompt, 2, 0, size - 1);
 
-    TrominoTilingResult result = tileTromino(n, missing[0], missing[1]);
+    std::vector<Tromino> tiles = tileTromino(n, missing[0], missing[1]);
     std::cout << "\nBoard: " << size << " x " << size << '\n'
-              << "Result: " << formatTrominoTilingResult(result) << '\n';
+              << "Result: " << formatTiles(tiles) << '\n';
 }
 
 // ===== Task menu =====

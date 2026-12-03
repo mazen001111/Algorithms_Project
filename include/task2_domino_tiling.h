@@ -1,5 +1,6 @@
 // Task 2 - Domino Tiling | Technique: Brute Force | Owner: Student 2
-// Official: tileDominoes(n, missing1, missing2) -> (possible, dominoes)
+// Official: tileDominoes(n: int, missing1: (row, col), missing2: (row, col))
+//               -> (possible: bool, dominoes: (row, col)[])
 //   n x n board, 2 <= n <= 8, zero-based (row, col)
 //   the two missing squares have opposite colors
 //   each Domino = the two squares it covers

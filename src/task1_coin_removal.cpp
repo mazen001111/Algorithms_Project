@@ -6,9 +6,9 @@
 #include "utils/console_utils.h"
 
 // ===== The algorithm (Student 1) =====
-CoinRemovalResult removeCoins(const std::vector<char>& coins) {
+CoinRemovalResult removeCoins(int n, const std::vector<char>& coins) {
     CoinRemovalResult result;
-    // TODO(Student 1): Greedy algorithm. Use `coins`, fill `result`. No cin/cout here.
+    // TODO(Student 1): Greedy algorithm. Use `n` and `coins`, fill `result`. No cin/cout here.
     return result;
 }
 
@@ -37,7 +37,7 @@ void runTask1CustomInput() {
         }
     }
 
-    CoinRemovalResult result = removeCoins(coins);
+    CoinRemovalResult result = removeCoins((int)coins.size(), coins);
     std::cout << "\nResult: " << formatCoinRemovalResult(result) << '\n';
 }
 

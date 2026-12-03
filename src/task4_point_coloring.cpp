@@ -5,18 +5,18 @@
 #include "utils/console_utils.h"
 
 // ===== The algorithm (Student 4) =====
-PointColoringResult colorPoints(const std::vector<Point>& points) {
-    PointColoringResult result;
-    // TODO(Student 4): Iterative Improvement algorithm. Use `points`, fill `result`. No cin/cout here.
-    return result;
+std::vector<char> colorPoints(int n, const std::vector<Point>& points) {
+    std::vector<char> colors;
+    // TODO(Student 4): Iterative Improvement algorithm. Use `n` and `points`, fill `colors`. No cin/cout here.
+    return colors;
 }
 
 // ===== Result -> text =====
-std::string formatPointColoringResult(const PointColoringResult& result) {
+std::string formatColors(const std::vector<char>& colors) {
     std::string text = "colors = [";
-    for (size_t i = 0; i < result.colors.size(); i++) {
+    for (size_t i = 0; i < colors.size(); i++) {
         if (i > 0) text += ", ";
-        text += result.colors[i];
+        text += colors[i];
     }
     return text + "]";
 }
@@ -43,8 +43,8 @@ void runTask4CustomInput() {
         }
     }
 
-    PointColoringResult result = colorPoints(points);
-    std::cout << "\nResult: " << formatPointColoringResult(result) << '\n';
+    std::vector<char> colors = colorPoints(n, points);
+    std::cout << "\nResult: " << formatColors(colors) << '\n';
 }
 
 // ===== Task menu =====

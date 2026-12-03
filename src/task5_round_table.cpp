@@ -5,15 +5,15 @@
 #include "utils/console_utils.h"
 
 // ===== The algorithm (Student 5) =====
-SeatingResult seatKnights(const std::vector<std::vector<bool>>& friends) {
-    SeatingResult result;
-    // TODO(Student 5): Dynamic Programming algorithm. Use `friends`, fill `result`. No cin/cout here.
-    return result;
+std::vector<int> seatKnights(int n, const std::vector<std::vector<bool>>& friends) {
+    std::vector<int> seating;
+    // TODO(Student 5): Dynamic Programming algorithm. Use `n` and `friends`, fill `seating`. No cin/cout here.
+    return seating;
 }
 
 // ===== Result -> text =====
-std::string formatSeatingResult(const SeatingResult& result) {
-    return "seating = [" + utils::joinInts(result.seating) + "]";
+std::string formatSeating(const std::vector<int>& seating) {
+    return "seating = [" + utils::joinInts(seating) + "]";
 }
 
 // ===== Custom input =====
@@ -52,8 +52,8 @@ void runTask5CustomInput() {
 
         std::string error = checkFriends(friends);
         if (error.empty()) {
-            SeatingResult result = seatKnights(friends);
-            std::cout << "\nResult: " << formatSeatingResult(result) << '\n';
+            std::vector<int> seating = seatKnights(n, friends);
+            std::cout << "\nResult: " << formatSeating(seating) << '\n';
             return;
         }
         std::cout << "Invalid input: " << error << " Please enter the data again.\n\n";

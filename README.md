@@ -33,29 +33,31 @@ more natural (official requirement).
 
 ### C++ interfaces
 
+Same parameters and return values as the official PDF. A result with several parts
+(e.g. `possible` + `flips`) is a small struct; a single list is returned as a `std::vector`.
+
 | # | C++ signature |
 |---|---------------|
-| 1 | `CoinRemovalResult removeCoins(const std::vector<char>& coins)` |
+| 1 | `CoinRemovalResult removeCoins(int n, const std::vector<char>& coins)` |
 | 2 | `DominoTilingResult tileDominoes(int n, BoardCell missing1, BoardCell missing2)` |
 | 3 | `SwitchesResult turnOffSwitches(int n)` |
-| 4 | `PointColoringResult colorPoints(const std::vector<Point>& points)` |
-| 5 | `SeatingResult seatKnights(const std::vector<std::vector<bool>>& friends)` |
-| 6 | `KillingSquaresResult breakAllSquares(int n)` |
+| 4 | `std::vector<char> colorPoints(int n, const std::vector<Point>& points)` |
+| 5 | `std::vector<int> seatKnights(int n, const std::vector<std::vector<bool>>& friends)` |
+| 6 | `std::vector<Toothpick> breakAllSquares(int n)` |
 | 7 | `WineTestPlan designWineTests(int testers)` |
-| 8 | `TrominoTilingResult tileTromino(int n, int missingRow, int missingCol)` |
+| 8 | `std::vector<Tromino> tileTromino(int n, int missingRow, int missingCol)` |
 
 ### Representation decisions
 
 The full notes are at the top of each header in `include/`. In short:
 
 - **Indices are zero-based** everywhere (rows, columns, coins, switches, knights, barrels, testers).
-- **`n` is omitted** when it is just the size of a container (Tasks 1, 4, 5): it equals `coins.size()`, `points.size()` or `friends.size()`.
 - **Task 1:** coins are `'H'` / `'T'`. `flips` is the removal sequence (original positions, in removal order).
 - **Task 2:** a `Domino` holds the two `BoardCell`s it covers. Input is checked against the spec: `2 <= n <= 8`, and the two missing squares are different and of opposite colors.
 - **Task 3:** switch `0` is the leftmost, `n-1` the rightmost. `toggles` lists the switch toggled at each move.
 - **Task 4:** integer coordinates. `colors[i]` is `'B'` or `'W'` for `points[i]`. Input points must be distinct.
 - **Task 5:** `friends` is an `n x n` `std::vector<std::vector<bool>>`. Input is checked: `n > 2`, symmetric, and each knight has at least `n/2` friends. `seating` is the circular order.
-- **Task 6:** a toothpick is `(horizontal, row, col)`, because `(row, col)` alone cannot tell horizontal from vertical. See `include/task6_killing_squares.h` for the coordinate system.
+- **Task 6:** a toothpick is `(row, col, horizontal)`, because `(row, col)` alone cannot tell horizontal from vertical. See `include/task6_killing_squares.h` for the coordinate system.
 - **Task 7:** barrels `0..999`, day 0 = today, feast on day 35. `schedule` is a list of "tester T tastes barrels B on day D". `decoder` maps each tester's death day (or `-1`) to the poisoned barrel.
 - **Task 8:** a `Tromino` holds its three cells and a color `0..2`.
 - **Practical input limits** that are *not* in the spec, there only to keep console output readable: Task 3 `n <= 20`, Task 6 `n <= 10`, Task 8 `n <= 6`. Each limit is a number in that task's custom-input function, so the owner can change it.
@@ -183,7 +185,7 @@ followed by a summary (Total / Passed / Failed / Pending).
 ```cpp
 utils::checkTest(summary, 1, "coins = THHTHH",              // number, input description
                  "possible = true, flips = [1, 4, 0]",      // expected output ("" = PENDING)
-                 formatCoinRemovalResult(removeCoins({'T','H','H','T','H','H'})));  // actual output
+                 formatCoinRemovalResult(removeCoins(6, {'T','H','H','T','H','H'})));  // actual output
 ```
 
 - Write the expected output only after you have **verified it by hand**. An empty `""` reports PENDING.

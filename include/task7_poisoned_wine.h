@@ -1,5 +1,5 @@
 // Task 7 - Poisoned Wine | Technique: Divide and Conquer | Owner: Student 7
-// Official: designWineTests(testers) -> (possible, schedule, decoder)
+// Official: designWineTests(testers: int) -> (possible: bool, schedule, decoder)
 //   1000 barrels (0..999), poison kills exactly 30 days after tasting, feast on day 35
 //   schedule: "tester T tastes these barrels on day D"
 //   decoder:  deathDays[t] = day tester t died, or -1 if alive -> poisoned barrel (-1 = unknown)
