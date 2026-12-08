@@ -17,8 +17,16 @@ struct Toothpick {
     bool horizontal;  // true = horizontal, false = vertical
 };
 
+// Largest n the algorithm accepts (the DP state needs n(n+1)(n+2)/6 bits; 256 bits are reserved).
+// Larger inputs return an empty list.
+constexpr int kMaxBoardSize = 10;
+// Largest n offered by the console: the number of DP states grows quickly with n
+// (n = 7 already takes several seconds).
+constexpr int kMaxConsoleBoardSize = 7;
+
 vector<Toothpick> breakAllSquares(int n);                              // the algorithm
 string formatToothpicks(const vector<Toothpick>& removedToothpicks);  // result -> text
+string drawBoard(int n, const vector<Toothpick>& removedToothpicks);  // board picture (console)
 
 void runTask6CustomInput();
 void runTask6Tests();  // in tests/task6_tests.cpp
